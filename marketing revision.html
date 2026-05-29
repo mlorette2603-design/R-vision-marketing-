@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing — Fiche de révision</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #161920;
+    --surface2: #1e2230;
+    --border: #2a2f3d;
+    --accent: #e8c547;
+    --accent2: #4ecdc4;
+    --accent3: #ff6b6b;
+    --text: #e8eaf0;
+    --text-muted: #7a8099;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,15,20,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 24px; flex-wrap: wrap;
+  }
+  nav .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    color: var(--accent);
+    margin-right: 16px; white-space: nowrap;
+  }
+  .tab-btn {
+    background: none; border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem; font-weight: 500;
+    padding: 6px 16px; border-radius: 50px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--accent); border-color: var(--accent);
+    color: #0d0f14; font-weight: 700;
+  }
+
+  /* SECTIONS */
+  section { display: none; padding: 32px 24px; max-width: 920px; margin: 0 auto; }
+  section.active { display: block; }
+
+  /* ═══════════ FICHE ═══════════ */
+  .fiche-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 2rem;
+    color: var(--accent); margin-bottom: 4px;
+  }
+  .fiche-subtitle {
+    color: var(--text-muted); font-size: 0.9rem; margin-bottom: 32px;
+  }
+  .bloc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px; overflow: hidden;
+  }
+  .bloc-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 18px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer; user-select: none;
+  }
+  .bloc-header:hover { background: #252a38; }
+  .bloc-icon { font-size: 1.1rem; }
+  .bloc-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.95rem; flex: 1;
+  }
+  .bloc-toggle { color: var(--text-muted); font-size: 0.8rem; transition: transform 0.2s; }
+  .bloc.open .bloc-toggle { transform: rotate(180deg); }
+  .bloc-content { padding: 18px; display: none; }
+  .bloc.open .bloc-content { display: block; }
+
+  .def-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media(max-width:600px){ .def-grid { grid-template-columns: 1fr; } }
+  .def-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 14px;
+  }
+  .def-term {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.85rem;
+    color: var(--accent); margin-bottom: 4px;
+  }
+  .def-body { font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; }
+
+  .timeline {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .tl-item {
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .tl-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); margin-top: 5px; flex-shrink: 0;
+  }
+  .tl-era { font-size: 0.82rem; }
+  .tl-era strong { color: var(--accent); font-family: 'Syne', sans-serif; }
+
+  .p-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+  @media(max-width:500px){ .p-grid { grid-template-columns: 1fr; } }
+  .p-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px;
+  }
+  .p-num {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.4rem; color: var(--accent); line-height: 1;
+  }
+  .p-name { font-weight: 600; font-size: 0.9rem; margin: 2px 0; }
+  .p-desc { font-size: 0.8rem; color: var(--text-muted); }
+
+  .formula-box {
+    background: var(--bg); border-left: 3px solid var(--accent2);
+    border-radius: 0 8px 8px 0; padding: 10px 14px; margin-bottom: 8px;
+    font-family: monospace; font-size: 0.85rem;
+  }
+  .formula-box .f-name { font-family: 'DM Sans', sans-serif; font-weight: 600; color: var(--accent2); font-size: 0.8rem; margin-bottom: 3px; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tag {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 4px; padding: 3px 10px; font-size: 0.78rem; color: var(--text-muted);
+  }
+  .tag.yellow { border-color: var(--accent); color: var(--accent); background: rgba(232,197,71,0.08); }
+  .tag.teal { border-color: var(--accent2); color: var(--accent2); background: rgba(78,205,196,0.08); }
+  .tag.red { border-color: var(--accent3); color: var(--accent3); background: rgba(255,107,107,0.08); }
+
+  ul.flist { padding-left: 18px; }
+  ul.flist li { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 5px; }
+  ul.flist li strong { color: var(--text); }
+
+  /* ═══════════ FLASHCARDS ═══════════ */
+  .fc-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+  }
+  .fc-header h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem; }
+  .fc-progress { color: var(--text-muted); font-size: 0.85rem; }
+  .fc-progress span { color: var(--accent); font-weight: 700; }
+
+  .card-wrap {
+    perspective: 1000px; width: 100%;
+    max-width: 600px; height: 280px;
+    margin: 0 auto 28px; cursor: pointer;
+  }
+  .card-inner {
+    width: 100%; height: 100%; position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(.4,0,.2,1);
+  }
+  .card-wrap.flipped .card-inner { transform: rotateY(180deg); }
+  .card-face {
+    position: absolute; inset: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backface-visibility: hidden;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 28px; text-align: center;
+  }
+  .card-front { border-top: 3px solid var(--accent); }
+  .card-back {
+    background: var(--surface2);
+    transform: rotateY(180deg);
+    border-top: 3px solid var(--accent2);
+  }
+  .card-label {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--text-muted); margin-bottom: 14px;
+  }
+  .card-text {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 1.15rem; line-height: 1.4;
+  }
+  .card-back .card-text {
+    font-family: 'DM Sans', sans-serif; font-weight: 400;
+    font-size: 0.92rem; color: var(--text-muted);
+  }
+  .card-hint { font-size: 0.75rem; color: var(--border); margin-top: 14px; }
+
+  .fc-controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .fc-btn {
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    padding: 10px 24px; border-radius: 8px; border: none;
+    cursor: pointer; font-size: 0.88rem; transition: all 0.15s;
+  }
+  .fc-btn.prev { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+  .fc-btn.prev:hover { border-color: var(--text-muted); }
+  .fc-btn.next { background: var(--accent); color: #0d0f14; }
+  .fc-btn.next:hover { filter: brightness(1.1); }
+  .fc-btn.shuffle { background: var(--surface2); color: var(--accent2); border: 1px solid var(--accent2); }
+
+  /* ═══════════ QUIZ ═══════════ */
+  .quiz-header { margin-bottom: 24px; }
+  .quiz-header h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem; }
+  .quiz-progress-bar {
+    height: 4px; background: var(--border);
+    border-radius: 2px; margin-top: 10px; overflow: hidden;
+  }
+  .quiz-progress-fill {
+    height: 100%; background: var(--accent);
+    border-radius: 2px; transition: width 0.4s;
+  }
+  .quiz-meta { font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; }
+  .quiz-meta span { color: var(--accent); font-weight: 600; }
+
+  .qcard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px;
+    margin-bottom: 20px;
+  }
+  .qnum {
+    font-size: 0.75rem; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px;
+  }
+  .qtext {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 1.05rem; margin-bottom: 20px;
+  }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 16px;
+    cursor: pointer; font-size: 0.88rem;
+    transition: all 0.18s; display: flex; gap: 10px; align-items: center;
+  }
+  .opt:hover:not(.locked) { border-color: var(--text-muted); background: var(--surface2); }
+  .opt.selected { border-color: var(--accent); background: rgba(232,197,71,0.1); }
+  .opt.correct { border-color: var(--accent2); background: rgba(78,205,196,0.12); color: var(--accent2); }
+  .opt.wrong { border-color: var(--accent3); background: rgba(255,107,107,0.1); color: var(--accent3); }
+  .opt-letter {
+    width: 22px; height: 22px; border-radius: 4px;
+    background: var(--surface2); display: flex; align-items: center;
+    justify-content: center; font-size: 0.72rem; font-weight: 700;
+    flex-shrink: 0; color: var(--text-muted);
+  }
+  .opt.selected .opt-letter { background: var(--accent); color: #0d0f14; }
+  .opt.correct .opt-letter { background: var(--accent2); color: #0d0f14; }
+  .opt.wrong .opt-letter { background: var(--accent3); color: #fff; }
+
+  .expl {
+    margin-top: 14px; padding: 12px 14px;
+    background: rgba(78,205,196,0.07);
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.84rem; color: var(--text-muted); display: none;
+  }
+  .expl.show { display: block; }
+
+  .quiz-actions { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
+  .q-btn {
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    padding: 10px 22px; border-radius: 8px; border: none;
+    cursor: pointer; font-size: 0.88rem; transition: all 0.15s;
+  }
+  .q-btn.primary { background: var(--accent); color: #0d0f14; }
+  .q-btn.primary:hover { filter: brightness(1.1); }
+  .q-btn.secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+
+  /* Score */
+  #score-panel {
+    text-align: center; padding: 40px 24px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); display: none;
+  }
+  .score-big {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 4rem; color: var(--accent); line-height: 1;
+  }
+  .score-label { color: var(--text-muted); margin: 8px 0 24px; }
+  .score-msg { font-size: 1rem; margin-bottom: 24px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">📊 Marketing</div>
+  <button class="tab-btn active" onclick="showTab('fiche')">📋 Fiche</button>
+  <button class="tab-btn" onclick="showTab('flashcards')">🃏 Flashcards</button>
+  <button class="tab-btn" onclick="showTab('quiz')">✏️ Quiz</button>
+</nav>
+
+<!-- ═══════════════════════ FICHE ═══════════════════════ -->
+<section id="fiche" class="active">
+  <div class="fiche-title">Marketing — Fiche complète</div>
+  <div class="fiche-subtitle">BUT GEA · Cliquez sur chaque section pour la déplier</div>
+
+  <!-- 1. Définitions clés -->
+  <div class="bloc open">
+    <div class="bloc-header" onclick="toggle(this)">
+      <span class="bloc-icon">📌</span>
+      <span class="bloc-title">1. Définitions fondamentales</span>
+      <span class="bloc-toggle">▼</span>
+    </div>
+    <div class="bloc-content">
+      <div class="def-grid">
+        <div class="def-card">
+          <div class="def-term">Marketing (général)</div>
+          <div class="def-body">Ensemble des actions de l'entreprise ayant pour objectif d'adapter son offre de bien ou de service à la demande des consommateurs (au marché).</div>
+        </div>
+        <div class="def-card">
+          <div class="def-term">Démarche marketing</div>
+          <div class="def-body">Attitude qui consiste à <strong>connaître le marché</strong> pour s'y adapter et agir sur lui efficacement et de façon permanente → étude de marché.</div>
+        </div>
+        <div class="def-card">
+          <div class="def-term">Segmentation</div>
+          <div class="def-body">Découper le marché en groupes de consommateurs homogènes (segments) selon des critères communs.</div>
+        </div>
+        <div class="def-card">
+          <div class="def-term">Ciblage</div>
+          <div class="def-body">Choisir le(s) segment(s) que l'entreprise souhaite atteindre avec son offre.</div>
+        </div>
+        <div class="def-card">
+          <div class="def-term">Positionnement</div>
+          <div class="def-body">Image que l'entreprise souhaite véhiculer dans l'esprit du consommateur. ≠ niveau de gamme. Ex : Vuitton → luxe & prestige.</div>
+        </div>
+        <div class="def-card">
+          <div class="def-term">Marketing opérationnel</div>
+          <div class="def-body">Mise en œuvre concrète à court terme du marketing stratégique via le <strong>marketing mix (4P)</strong>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Les 4P -->
+  <div class="bloc">
+    <div class="bloc-header" onclick="toggle(this)">
+      <span class="bloc-icon">🎯</span>
+      <span class="bloc-title">2. Les 4P — Marketing Mix</span>
+      <span class="bloc-toggle">▼</span>
+    </div>
+    <div class="bloc-content">
+      <div class="p-grid">
+        <div class="p-card">
+          <div class="p-num">P1</div>
+          <div class="p-name">Produit (Product)</div>
+          <div class="p-desc">Caractéristiques, qualité, design, marque, gamme… Qu'est-ce qu'on vend ?</div>
+        </div>
+        <div class="p-card">
+          <div class="p-num">P2</div>
+          <div class="p-name">Prix (Price)</div>
+          <div class="p-desc">Niveau de prix, remises, conditions de paiement, stratégie tarifaire.</div>
+        </div>
+        <div class="p-card">
+          <div class="p-num">P3</div>
+          <div class="p-name">Distribution (Place)</div>
+          <div class="p-desc">Canaux de vente, points de vente, réseau, logistique, omnicanal.</div>
+        </div>
+        <div class="p-card">
+          <div class="p-num">P4</div>
+          <div class="p-name">Communication (Promotion)</div>
+          <div class="p-desc">Publicité, promotion, relations publiques, digital, slogan.</div>
+        </div>
+      </div>
+      <p style="margin-top:12px; font-size:0.82rem; color:var(--text-muted)">⚠️ Pour les <strong>services</strong> : mix étendu à <strong>7P</strong> (+ Personnes, Processus, Preuve physique)</p>
+    </div>
+  </div>
+
+  <!-- 3. Évolution historique -->
+  <div class="bloc">
+    <div class="bloc-header" onclick="toggle(this)">
+      <span class="bloc-icon">📅</span>
+      <span class="bloc-title">3. Évolution historique du marketing</span>
+      <span class="bloc-toggle">▼</span>
+    </div>
+    <div class="bloc-content">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--accent3)"></div>
+          <div class="tl-era"><strong>Fin XIX e – 1929 · Période de pénurie</strong><br>
+          Optique <em>production</em> : produire en quantité / optique <em>produit</em> : qualité aussi.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#f5a623"></div>
+          <div class="tl-era"><strong>Années 30 – 50 · Période d'équilibre</strong><br>
+          Optique <em>vente</em> : on oblige le consommateur à acheter via la force de vente.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--accent)"></div>
+          <div class="tl-era"><strong>Années 50 – 60 · Période d'abondance</strong><br>
+          Optique <em>marketing</em> : l'offre > demande → on produit ce que l'on peut vendre.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--accent2)"></div>
+          <div class="tl-era"><strong>Fin 80 – aujourd'hui · Période de remise en cause</strong><br>
+          Optique <em>marketing sociétal</em> : prise en compte des intérêts long terme du consommateur et de la société.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Types de marketing -->
+  <div class="bloc">
+    <div class="bloc-header" onclick="toggle(this)">
+      <span class="bloc-icon">🔄</span>
+      <span class="bloc-title">4. Types de marketing selon la demande</span>
+      <span class="bloc-toggle">▼</span>
+    </div>
+    <div class="bloc-content">
+      <ul class="flist">
+        <li><strong>Conversion :</strong> demande inexistante → convaincre de l'intérêt du produit.</li>
+        <li><strong>Stimulation :</strong> demande marginale → amplifier la consommation.</li>
+        <li><strong>Régulation (synchromarketing) :</strong> demande irrégulière → lisser la courbe des ventes (ex : foie gras).</li>
+        <li><strong>Entretien :</strong> demande stable → maintenir les ventes (ex : Coca-Cola).</li>
+        <li><strong>Relance :</strong> demande déclinante → redynamiser les ventes.</li>
+        <li><strong>Démarketing / Contre-marketing :</strong> demande indésirable → dissuader (ex : tabac, images choquantes).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. Produits vs Services -->
+  <div class="bloc">
+    <div class="bloc-header" onclick="toggle(this)">
+      <span class="bloc-icon">⚖️</span>
+      <span class="bloc-title">5. Marketing produits vs Marketing services</span>
+      <span class="bloc-toggle">▼</span>
+    </div>
+    <div class="bloc-content">
+      <div class="def-grid">
+        <div class="def-card">
+          <div class="def-term" style="color:var(--accent)">📦 Produits</div>
+          <div class="def-body">
+            <strong>Tangible</strong>, matériel · Valeur · Pas de participation du client à la production · <strong>Pas de variation</strong> (produit identique) · <strong>Transférable</strong> (peut être revendu) · Mix <strong>4P</strong>
+          </div>
+        </div>
+        <div class="def-card">
+          <div class="def-term" style="color:var(--accent2)">🛎 Services</div>
+          <div class="def-body">
+            <strong>Intangible</strong>, immatériel · Relation client · <strong>Participation</strong> de l'utilisateur · <strong>Variation possible</strong> (ex : prix) · <strong>Non transférable</strong> · Mix <strong>7P</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Le marché -->
+  <div class="bloc">
+    <div class="bloc-header" onclick="toggle(this)">
+      <span class="bloc-icon">🏪</span>
+      <span class="bloc-title">6. Le marché — Structure et mesure</span>
+      <span class="bloc-toggle">▼</span>
+    </div>
+    <div class="bloc-content">
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px">3 approches : structure (système d'échanges) / demande (acheteurs réels et potentiels) / offre (entreprises présentes)</p>
+      <div class="def-grid" style="margin-bottom:14px">
+        <div class="def-card">
+          <div class="def-term">Marché générique</div>
+          <div class="def-body">Produits liés au besoin satisfait par le produit étudié.</div>
+        </div>
+        <div class="def-card">
+          <div class="def-term">Marché principal</div>
+          <div class="def-body">Ensemble des produits directement concurrents (concurrence directe).</div>
+        </div>
+        <div class="def-card">
+          <div class="def-term">Marché environnant</div>
+          <div class="def-body">Produits substituts → concurrence indirecte.</div>
+        </div>
+        <div class="def-card">
+          <div class="def-term">Marché complémentaire</div>
+          <div class="def-body">Produits complémentaires à l'offre présente sur le marché.</div>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag yellow">Prescripteurs : influencent l'achat</span>
+        <span class="tag teal">Leaders d'opinion : influencent indirectement</span>
+        <span class="tag">Non-conso relatif : pas encore conso mais potentiel</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Formules -->
+  <div class="bloc">
+    <div class="bloc-header" onclick="toggle(this)">
+      <span class="bloc-icon">🧮</span>
+      <span class="bloc-title">7. Formules et indicateurs essentiels</span>
+      <span class="bloc-toggle">▼</span>
+    </div>
+    <div class="bloc-content">
+      <div class="formula-box">
+        <div class="f-name">Taux d'équipement</div>
+        (nombre de produits en service / marché potentiel du produit) × 100
+      </div>
+      <div class="formula-box">
+        <div class="f-name">Taux de pénétration</div>
+        (marché actuel / marché potentiel du produit) × 100 → proche 100 = marché saturé
+      </div>
+      <div class="formula-box">
+        <div class="f-name">Part de marché (PDM) valeur ou volume</div>
+        (marché actuel entreprise / marché actuel produit) × 100
+      </div>
+      <div class="formula-box">
+        <div class="f-name">PDM relative</div>
+        PDM entreprise / PDM principal concurrent · &gt;1 = leader · &lt;1 = non leader
+      </div>
+      <div class="formula-box">
+        <div class="f-name">Taux d'évolution des ventes</div>
+        [(ventes N – ventes N-1) / ventes N-1] × 100
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Environnement -->
+  <div class="bloc">
+    <div class="bloc-header" onclick="toggle(this)">
+      <span class="bloc-icon">🌍</span>
+      <span class="bloc-title">8. Micro & Macro-environnement (PESTEL)</span>
+      <span class="bloc-toggle">▼</span>
+    </div>
+    <div class="bloc-content">
+      <div class="def-grid">
+        <div class="def-card">
+          <div class="def-term">Micro-environnement</div>
+          <div class="def-body">Fournisseurs · Entreprise · Intermédiaires · Marché final · Concurrence · Médias · Pouvoirs publics · Groupes d'intérêt</div>
+        </div>
+        <div class="def-card">
+          <div class="def-term">Macro-environnement</div>
+          <div class="def-body"><strong>P</strong>olitico-légal · <strong>É</strong>conomique · <strong>S</strong>ocio-démographique · <strong>T</strong>echnologique · <strong>É</strong>cologique</div>
+        </div>
+      </div>
+      <p style="margin-top:10px; font-size:0.82rem; color:var(--text-muted)"><strong>Groupes d'intérêt :</strong> groupes d'individus exerçant une pression sur les pouvoirs publics pour défendre leurs intérêts (économiques, financiers, moraux…).</p>
+    </div>
+  </div>
+
+  <!-- 9. FDJ cas -->
+  <div class="bloc">
+    <div class="bloc-header" onclick="toggle(this)">
+      <span class="bloc-icon">🎰</span>
+      <span class="bloc-title">9. Cas FDJ — La Française des Jeux</span>
+      <span class="bloc-toggle">▼</span>
+    </div>
+    <div class="bloc-content">
+      <ul class="flist">
+        <li><strong>Statut :</strong> monopole jeux de loterie &amp; paris sportifs · 72% état · 1er opérateur France · 2e loterie européenne · 4e mondiale</li>
+        <li><strong>Cible :</strong> personnes majeures (+18 ans), grand public</li>
+        <li><strong>Positionnement :</strong> ludique, innovation, responsable, engagée</li>
+        <li><strong>Produit :</strong> jeux de grattage, tirage, paris sportifs (85+ jeux)</li>
+        <li><strong>Prix :</strong> bas et variables (à partir de 0,50 €)</li>
+        <li><strong>Distribution :</strong> omnicanale — 30 000 points de vente + en ligne</li>
+        <li><strong>Communication :</strong> slogan « 100% des gagnants ont tenté leur chance »</li>
+      </ul>
+      <div class="tag-row" style="margin-top:10px">
+        <span class="tag red">Problème éthique : addiction, risque de dépendance</span>
+        <span class="tag teal">Marketing sociétal : actions caritatives, écologie, redistribution</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FLASHCARDS ═══════════════════════ -->
+<section id="flashcards">
+  <div class="fc-header">
+    <h2>Flashcards</h2>
+    <div class="fc-progress">Carte <span id="fc-current">1</span> / <span id="fc-total">1</span></div>
+  </div>
+
+  <div class="card-wrap" id="flashcard" onclick="flipCard()">
+    <div class="card-inner">
+      <div class="card-face card-front">
+        <div class="card-label">Question</div>
+        <div class="card-text" id="fc-question"></div>
+        <div class="card-hint">Cliquez pour révéler la réponse</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-label">Réponse</div>
+        <div class="card-text" id="fc-answer"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-controls">
+    <button class="fc-btn prev" onclick="fcNav(-1)">← Précédente</button>
+    <button class="fc-btn shuffle" onclick="shuffleCards()">🔀 Mélanger</button>
+    <button class="fc-btn next" onclick="fcNav(1)">Suivante →</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════ QUIZ ═══════════════════════ -->
+<section id="quiz">
+  <div class="quiz-header">
+    <h2>Quiz Marketing</h2>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qpfill"></div></div>
+    <div class="quiz-meta">Question <span id="qnum">1</span> / <span id="qtotal">1</span> · Score : <span id="qscore">0</span></div>
+  </div>
+
+  <div id="quiz-container"></div>
+  <div id="score-panel">
+    <div class="score-big" id="score-big"></div>
+    <div class="score-label">Score final</div>
+    <div class="score-msg" id="score-msg"></div>
+    <button class="q-btn primary" onclick="restartQuiz()">🔄 Recommencer</button>
+  </div>
+</section>
+
+<script>
+// ═══════════ NAVIGATION ═══════════
+function showTab(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+function toggle(header) {
+  header.parentElement.classList.toggle('open');
+}
+
+// ═══════════ FLASHCARDS DATA ═══════════
+const cards = [
+  { q: "Que signifie le marketing ?", a: "Ensemble des actions de l'entreprise pour adapter son offre de biens/services à la demande des consommateurs." },
+  { q: "Quelle est la différence entre marketing stratégique et opérationnel ?", a: "Stratégique = long terme (segmentation, ciblage, positionnement). Opérationnel = court terme, actions concrètes via le mix 4P." },
+  { q: "Quels sont les 4P du marketing mix ?", a: "Produit · Prix · Place (Distribution) · Promotion (Communication)" },
+  { q: "Définir la segmentation", a: "Découper le marché en groupes de consommateurs homogènes appelés segments." },
+  { q: "Définir le positionnement", a: "Image que l'entreprise souhaite véhiculer dans l'esprit du consommateur. ≠ niveau de gamme." },
+  { q: "Qu'est-ce que l'optique marketing ?", a: "Née dans les années 50 : l'offre dépasse la demande → il faut produire ce que l'on peut vendre (répondre aux besoins clients)." },
+  { q: "Optique marketing sociétal ?", a: "Depuis fin 80 : l'offre prend en compte les intérêts à long terme du consommateur ET de la société (RSE, écologie…)." },
+  { q: "Qu'est-ce que le synchromarketing ?", a: "Marketing de régulation : demande irrégulière → objectif = lisser la courbe des ventes. Ex : foie gras hors fêtes." },
+  { q: "Qu'est-ce que le démarketing ?", a: "Contre-marketing : demande indésirable (produits nocifs) → dissuader les consommateurs. Ex : images choquantes sur cigarettes." },
+  { q: "Différence produit vs service (en marketing)", a: "Produit : tangible, pas de variation, transférable, 4P. Service : intangible, participation client, variable, non transférable, 7P." },
+  { q: "Formule : Part de marché (valeur ou volume)", a: "(Marché actuel entreprise / Marché actuel du produit) × 100" },
+  { q: "Formule : PDM relative", a: "PDM entreprise / PDM principal concurrent. >1 = leader ; <1 = non leader mais tend vers 1 = performant." },
+  { q: "Formule : Taux de pénétration", a: "(Marché actuel / Marché potentiel) × 100. Proche de 100 = marché saturé, peu de potentiel restant." },
+  { q: "Formule : Taux d'évolution des ventes", a: "[(Ventes N – Ventes N-1) / Ventes N-1] × 100" },
+  { q: "Qu'est-ce que le marché principal ?", a: "Ensemble des produits directement concurrents = concurrence directe." },
+  { q: "Qu'est-ce que le marché environnant ?", a: "Produits substituts = concurrence indirecte." },
+  { q: "Qu'est-ce qu'un non-consommateur relatif ?", a: "Personne qui ne consomme pas actuellement mais est susceptible de le faire → appartient au marché potentiel." },
+  { q: "Macro-environnement PESTEL", a: "Politico-légal · Économique · Socio-démographique · Technologique · Écologique" },
+  { q: "Qu'est-ce qu'un groupe d'intérêt ?", a: "Groupe d'individus exerçant une pression sur les pouvoirs publics pour défendre leurs intérêts (économiques, financiers, moraux…)." },
+  { q: "FDJ : quel type de marketing illustre-t-elle principalement ?", a: "Marketing d'entretien (demande stable) + marketing de stimulation + éléments de marketing sociétal (RSE, addiction)." },
+  { q: "Qu'est-ce que le marché B to B ?", a: "Business to Business : l'entreprise vend à d'autres entreprises (ex : concessionnaire → pros)." },
+  { q: "Qu'est-ce que le PARC ?", a: "Nombre de produits existants en service à un instant donné — indicateur utilisé uniquement pour les produits durables." },
+  { q: "Formule : Taux d'équipement", a: "(Nombre de produits en service / Marché potentiel du produit) × 100" },
+];
+
+let fcIndex = 0;
+let fcOrder = [...Array(cards.length).keys()];
+
+function renderCard() {
+  const c = cards[fcOrder[fcIndex]];
+  document.getElementById('fc-question').textContent = c.q;
+  document.getElementById('fc-answer').textContent = c.a;
+  document.getElementById('fc-current').textContent = fcIndex + 1;
+  document.getElementById('fc-total').textContent = cards.length;
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+
+function flipCard() {
+  document.getElementById('flashcard').classList.toggle('flipped');
+}
+
+function fcNav(dir) {
+  fcIndex = (fcIndex + dir + cards.length) % cards.length;
+  renderCard();
+}
+
+function shuffleCards() {
+  for (let i = fcOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+  }
+  fcIndex = 0;
+  renderCard();
+}
+
+renderCard();
+
+// ═══════════ QUIZ DATA ═══════════
+const questions = [
+  {
+    q: "Qu'est-ce que la segmentation ?",
+    opts: ["Fixer un prix adapté au marché","Découper le marché en groupes homogènes de consommateurs","Choisir un canal de distribution","Mesurer la part de marché"],
+    correct: 1,
+    expl: "La segmentation consiste à diviser le marché en segments (groupes homogènes) pour mieux cibler l'offre."
+  },
+  {
+    q: "L'optique marketing apparaît lors de quelle période ?",
+    opts: ["Révolution industrielle (fin XIX e)","Années 30 à 50","Années 50 à 60 (période d'abondance)","Fin des années 80"],
+    correct: 2,
+    expl: "L'optique marketing naît quand l'offre dépasse la demande (période d'abondance, années 50–60) : on produit ce que l'on peut vendre."
+  },
+  {
+    q: "Laquelle de ces formules correspond à la Part de Marché Relative ?",
+    opts: ["(Marché actuel entreprise / Marché potentiel) × 100","PDM entreprise / PDM principal concurrent","(Ventes N – Ventes N-1) / Ventes N-1 × 100","Nombre de produits en service / Marché potentiel × 100"],
+    correct: 1,
+    expl: "PDM relative = PDM entreprise / PDM principal concurrent. >1 = leader ; <1 mais proche de 1 = très compétitif."
+  },
+  {
+    q: "Quel type de marketing vise à lisser une demande irrégulière ?",
+    opts: ["Marketing de relance","Marketing de conversion","Marketing d'entretien","Marketing de régulation (synchromarketing)"],
+    correct: 3,
+    expl: "Le synchromarketing (ou marketing de régulation) a pour objectif de lisser la courbe des ventes quand la demande est irrégulière (ex : foie gras)."
+  },
+  {
+    q: "Combien de P compte le marketing mix étendu pour les services ?",
+    opts: ["4P","5P","6P","7P"],
+    correct: 3,
+    expl: "Le mix des services étend les 4P classiques à 7P : + Personnes, Processus et Preuve physique (Physical evidence)."
+  },
+  {
+    q: "Un taux de pénétration proche de 100% indique que le marché est :",
+    opts: ["En forte croissance","Peu exploré","Presque saturé","Très concurrentiel"],
+    correct: 2,
+    expl: "Le taux de pénétration mesure la saturation. Plus il est proche de 100, moins il reste de consommateurs potentiels à conquérir."
+  },
+  {
+    q: "La FDJ est positionnée sur quel(s) critère(s) ?",
+    opts: ["Luxe et exclusivité","Ludique, innovation, responsable, engagée","Prix les plus bas","Uniquement le sport"],
+    correct: 1,
+    expl: "Le positionnement officiel de la FDJ combine dimension ludique, innovation permanente, engagement responsable et éthique."
+  },
+  {
+    q: "Qu'est-ce que le marché environnant ?",
+    opts: ["Produits complémentaires à l'offre","Produits substituts (concurrence indirecte)","Fournisseurs de matières premières","Ensemble des concurrents directs"],
+    correct: 1,
+    expl: "Le marché environnant regroupe les produits substituts qui correspondent à la concurrence indirecte (répondent au même besoin différemment)."
+  },
+  {
+    q: "Dans une PDM relative de 0,84, l'entreprise est :",
+    opts: ["Leader du marché","Non-leader mais très compétitive (84% des ventes du concurrent)","Non compétitive","En situation de monopole"],
+    correct: 1,
+    expl: "PDM relative = 0,84 < 1 → l'entreprise n'est pas leader, mais elle réalise 84% des ventes du principal concurrent, ce qui reste très compétitif."
+  },
+  {
+    q: "Le macro-environnement comprend (entre autres) :",
+    opts: ["Les fournisseurs et distributeurs","Les concurrents directs","Les facteurs politico-légaux, économiques, sociaux, technologiques et écologiques","Les partenaires commerciaux uniquement"],
+    correct: 2,
+    expl: "Le macro-environnement = PESTEL : Politico-légal, Économique, Sociodémographique, Technologique, Écologique. Le micro-environnement englobe fournisseurs, concurrents, distributeurs."
+  },
+  {
+    q: "Le PARC est un indicateur utilisé pour :",
+    opts: ["Les services immatériels","Les produits durables uniquement","Mesurer la notoriété d'une marque","Calculer le taux d'équipement des foyers en revenus"],
+    correct: 1,
+    expl: "Le PARC = nombre de produits en service à un instant donné. Il ne s'applique qu'aux biens durables (voitures, électroménager…)."
+  },
+  {
+    q: "La démarche marketing se déroule dans quel ordre ?",
+    opts: ["Mix 4P → Étude de marché → Positionnement","Étude de marché → Stratégie (SCP) → Marketing opérationnel (4P) → Évaluation","Ciblage → Segmentation → Étude de marché → Mix","Positionnement → Production → Distribution"],
+    correct: 1,
+    expl: "Ordre : Étude de marché (info) → Marketing stratégique (segmentation, ciblage, positionnement) → Marketing opérationnel (4P) → Mise en œuvre et évaluation."
+  },
+];
+
+let qIndex = 0, qScore = 0, answered = false;
+
+function renderQuestion() {
+  const q = questions[qIndex];
+  document.getElementById('qnum').textContent = qIndex + 1;
+  document.getElementById('qtotal').textContent = questions.length;
+  document.getElementById('qscore').textContent = qScore;
+  document.getElementById('qpfill').style.width = ((qIndex) / questions.length * 100) + '%';
+
+  let html = `<div class="qcard">
+    <div class="qnum">Question ${qIndex + 1}</div>
+    <div class="qtext">${q.q}</div>
+    <div class="options">`;
+  const letters = ['A','B','C','D'];
+  q.opts.forEach((o, i) => {
+    html += `<div class="opt" id="opt${i}" onclick="selectOpt(${i})">
+      <span class="opt-letter">${letters[i]}</span>${o}
+    </div>`;
+  });
+  html += `</div>
+    <div class="expl" id="expl">💡 ${q.expl}</div>
+  </div>
+  <div class="quiz-actions">
+    <button class="q-btn primary" id="confirm-btn" onclick="confirmAnswer()" style="display:none">Valider</button>
+    <button class="q-btn primary" id="next-btn" onclick="nextQuestion()" style="display:none">${qIndex < questions.length - 1 ? 'Question suivante →' : 'Voir le score'}</button>
+  </div>`;
+  document.getElementById('quiz-container').innerHTML = html;
+  answered = false;
+}
+
+let selectedOpt = null;
+
+function selectOpt(i) {
+  if (answered) return;
+  selectedOpt = i;
+  document.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+  document.getElementById('opt' + i).classList.add('selected');
+  document.getElementById('confirm-btn').style.display = 'inline-block';
+}
+
+function confirmAnswer() {
+  if (selectedOpt === null || answered) return;
+  answered = true;
+  const q = questions[qIndex];
+  document.querySelectorAll('.opt').forEach(o => o.classList.add('locked'));
+  document.getElementById('opt' + q.correct).classList.add('correct');
+  if (selectedOpt !== q.correct) {
+    document.getElementById('opt' + selectedOpt).classList.add('wrong');
+  } else {
+    qScore++;
+    document.getElementById('qscore').textContent = qScore;
+  }
+  document.getElementById('expl').classList.add('show');
+  document.getElementById('confirm-btn').style.display = 'none';
+  document.getElementById('next-btn').style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  qIndex++;
+  if (qIndex >= questions.length) {
+    showScore();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showScore() {
+  document.getElementById('quiz-container').innerHTML = '';
+  document.getElementById('qpfill').style.width = '100%';
+  const pct = Math.round(qScore / questions.length * 100);
+  document.getElementById('score-big').textContent = qScore + ' / ' + questions.length;
+  let msg = pct >= 80 ? '🎉 Excellent ! Tu maîtrises le cours.' : pct >= 60 ? '👍 Bien ! Quelques points à retravailler.' : '📚 Continue à réviser, tu progresses !';
+  document.getElementById('score-msg').textContent = msg;
+  document.getElementById('score-panel').style.display = 'block';
+}
+
+function restartQuiz() {
+  qIndex = 0; qScore = 0;
+  document.getElementById('score-panel').style.display = 'none';
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
